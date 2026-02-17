@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Request Loan - LoanPro{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4 text-primary">Request a New Loan</h3>
+                <form method="POST" action="{{ url_for('issue_loan') }}">
+                    <div class="mb-3">
+                        <label>Loan Amount (₦)</label>
+                        <input type="number" name="amount" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Reason for Loan</label>
+                        <input type="text" name="reason" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Home Address</label>
+                        <input type="text" name="address" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Monthly Income (₦)</label>
+                        <input type="number" name="income" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Trusted Persons Info (Full Name, Phone, Address — 2 people)</label>
+                        <textarea name="contacts" rows="3" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Submit Loan Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

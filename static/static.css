@@ -1,0 +1,4 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.card { border-radius: 10px; }
+.btn-primary, .btn-success { border-radius: 6px; }
+footer { position: relative; bottom: 0; width: 100%; }

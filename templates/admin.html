@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Admin Panel</h3>
+<h5>Users</h5>
+<ul>
+{% for u in users %}
+  <li>{{ u.username }} — {{ u.email }} — Savings: ₦{{ u.savings.balance if u.savings else '0' }}</li>
+{% endfor %}
+</ul>
+
+<h5 class="mt-3">Recent Loans</h5>
+<ul>
+{% for l in loans %}
+  <li>Loan #{{ l.id }} — ₦{{ l.amount }} — User ID: {{ l.user_id }} — Paid: {{ l.paid }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

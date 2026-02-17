@@ -1,0 +1,8 @@
+Flask>=2.3.0
+Flask-Login
+Flask-WTF
+Flask-SQLAlchemy
+Flask-Migrate
+python-dotenv
+requests
+Flask-Mail

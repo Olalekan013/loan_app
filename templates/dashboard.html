@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - G.SAJ Loans{% endblock %}
+{% block content %}
+<h3 class="text-primary">Welcome, {{ current_user.full_name }}</h3>
+<div class="row my-4">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Wallet / Savings</h6>
+      <h4>₦{{ savings_balance }}</h4>
+      <a href="{{ url_for('deposit') }}" class="btn btn-outline-success btn-sm mt-2">Deposit</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Loan Eligibility</h6>
+      <h4>₦{{ eligibility }}</h4>
+      <small>Consistency: {{ consistency }}%</small>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <h6>Actions</h6>
+      <a href="{{ url_for('issue_loan') }}" class="btn btn-primary w-100 mb-2">Apply for Loan</a>
+      <a href="{{ url_for('loan_calculator') }}" class="btn btn-secondary w-100">Loan Calculator</a>
+    </div>
+  </div>
+</div>
+
+<h4 class="mt-4">Your Loans</h4>
+{% if loans %}
+<table class="table table-striped">
+  <thead>
+    <tr><th>Principal</th><th>Interest</th><th>Total</th><th>Due Date</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for loan in loans %}
+    <tr>
+      <td>₦{{ loan.amount }}</td>
+      <td>₦{{ loan.total_interest }}</td>
+      <td>₦{{ loan.total_due }}</td>
+      <td>{{ loan.due_date.date() }}</td>
+      <td>{% if loan.paid %}<span class="badge bg-success">Paid</span>{% else %}<span class="badge bg-warning text-dark">Pending</span>{% endif %}</td>
+      <td><a href="{{ url_for('loan_detail', loan_id=loan.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+          {% if not loan.paid %} <a href="{{ url_for('pay_loan', loan_id=loan.id) }}" class="btn btn-sm btn-success">Pay</a>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">No loans yet.</p>
+{% endif %}
+{% endblock %}

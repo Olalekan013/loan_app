@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Deposit to Savings</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>Amount (₦)</label>
+    <input type="number" name="amount" class="form-control" required>
+  </div>
+  <button class="btn btn-success">Deposit</button>
+</form>
+{% endblock %}

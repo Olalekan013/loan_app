@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Loan #{{ loan.id }}</h3>
+<ul class="list-group">
+  <li class="list-group-item">Principal: ₦{{ loan.amount }}</li>
+  <li class="list-group-item">Base interest: {{ loan.base_interest_percent }}%</li>
+  <li class="list-group-item">Extra interest: {{ loan.extra_interest_percent }}%</li>
+  <li class="list-group-item">Total interest: ₦{{ loan.total_interest }}</li>
+  <li class="list-group-item">Total due: ₦{{ loan.total_due }}</li>
+  <li class="list-group-item">Due date: {{ loan.due_date.date() }}</li>
+  <li class="list-group-item">Status: {% if loan.paid %}Paid{% else %}Pending{% endif %}</li>
+</ul>
+<h5 class="mt-3">Payments</h5>
+{% if payments %}
+  <ul class="list-group">
+    {% for p in payments %}
+      <li class="list-group-item">₦{{ p.amount }} — {{ p.method }} — {{ p.paid_at.strftime('%Y-%m-%d') if p.paid_at else p.created_at.strftime('%Y-%m-%d') }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted">No payments yet.</p>
+{% endif %}
+<a class="btn btn-success mt-3" href="{{ url_for('pay_loan', loan_id=loan.id) }}">Make a Payment</a>
+{% endblock %}

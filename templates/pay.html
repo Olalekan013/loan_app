@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Pay Loan #{{ loan.id }}</h3>
+<form method="POST">
+  <div class="mb-3">
+    <label>Amount (₦)</label>
+    <input type="number" name="amount" class="form-control" value="{{ loan.total_due }}" required>
+  </div>
+  <div class="mb-3">
+    <label>Method</label>
+    <select name="method" class="form-select">
+      <option value="manual">Record Manual Payment</option>
+      <option value="paystack">Pay via Paystack (online)</option>
+    </select>
+  </div>
+  <button class="btn btn-primary">Proceed</button>
+</form>
+{% endblock %}
